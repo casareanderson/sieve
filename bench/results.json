@@ -1,6 +1,6 @@
 {
  "errors": [],
- "generated": "2026-11-23 16:07 UTC",
+ "generated": "2026-11-30 17:03 UTC",
  "images": [
   {
    "comparison": {
@@ -65,19 +65,19 @@
    "ref": "debian:10.13-slim@sha256:bb3dc79fddbca7e8903248ab916bb775c96ec61014b3d02b4f06043b604726dc",
    "runs": {
     "grype": {
-     "peak_kb": 243320,
+     "peak_kb": 247520,
      "rc": 0,
-     "seconds": 2.571160100000043
+     "seconds": 2.6615165119999915
     },
     "osv-scanner": {
-     "peak_kb": 80572,
+     "peak_kb": 80936,
      "rc": 1,
-     "seconds": 2.089433100000008
+     "seconds": 2.3311031900000216
     },
     "trivy": {
-     "peak_kb": 186216,
+     "peak_kb": 186072,
      "rc": 0,
-     "seconds": 0.6369418040000028
+     "seconds": 0.6573988360000271
     }
    },
    "sieve_target": {
@@ -106,7 +106,7 @@
      "grype": 214,
      "osv-scanner": 96,
      "sieve": 91,
-     "trivy": 320
+     "trivy": 323
     },
     "kev": [
      {
@@ -123,7 +123,7 @@
       ]
      }
     ],
-    "missed_by_sieve": 230,
+    "missed_by_sieve": 234,
     "misses": [
      {
       "found_by": [
@@ -276,26 +276,26 @@
      "trivy": {
       "overlap": 91,
       "sieve_only": 0,
-      "tool_only": 229
+      "tool_only": 232
      }
     }
    },
    "ref": "debian:11.6-slim@sha256:9404b05bd09b57c76eccc0c5505b3c88b5feccac808d9b193a4fbac87bb44745",
    "runs": {
     "grype": {
-     "peak_kb": 255252,
+     "peak_kb": 257380,
      "rc": 0,
-     "seconds": 3.1270652189999737
+     "seconds": 3.150003255999991
     },
     "osv-scanner": {
-     "peak_kb": 80064,
+     "peak_kb": 81248,
      "rc": 1,
-     "seconds": 2.484151442000041
+     "seconds": 2.587986791999981
     },
     "trivy": {
-     "peak_kb": 225960,
+     "peak_kb": 220328,
      "rc": 0,
-     "seconds": 0.7533195340000134
+     "seconds": 0.7495216990000131
     }
    },
    "sieve_target": {
@@ -321,10 +321,10 @@
   {
    "comparison": {
     "counts": {
-     "grype": 200,
-     "osv-scanner": 208,
-     "sieve": 204,
-     "trivy": 218
+     "grype": 203,
+     "osv-scanner": 209,
+     "sieve": 205,
+     "trivy": 220
     },
     "kev": [
      {
@@ -341,43 +341,43 @@
       ]
      }
     ],
-    "missed_by_sieve": 17,
+    "missed_by_sieve": 16,
     "misses": [],
     "sieve_only_all": 0,
     "vs_sieve": {
      "grype": {
-      "overlap": 200,
-      "sieve_only": 4,
+      "overlap": 203,
+      "sieve_only": 2,
       "tool_only": 0
      },
      "osv-scanner": {
-      "overlap": 204,
+      "overlap": 205,
       "sieve_only": 0,
       "tool_only": 4
      },
      "trivy": {
-      "overlap": 201,
-      "sieve_only": 3,
-      "tool_only": 17
+      "overlap": 204,
+      "sieve_only": 1,
+      "tool_only": 16
      }
     }
    },
    "ref": "debian:12.0-slim@sha256:9bd077d2f77c754f4f7f5ee9e6ded9ff1dff92c6dce877754da21b917c122c77",
    "runs": {
     "grype": {
-     "peak_kb": 236664,
+     "peak_kb": 253156,
      "rc": 0,
-     "seconds": 3.010691800000018
+     "seconds": 2.81430598999998
     },
     "osv-scanner": {
-     "peak_kb": 101000,
+     "peak_kb": 97388,
      "rc": 1,
-     "seconds": 9.55526397799997
+     "seconds": 2.9727324550000276
     },
     "trivy": {
-     "peak_kb": 205260,
+     "peak_kb": 208116,
      "rc": 0,
-     "seconds": 0.6790335329999948
+     "seconds": 0.6818911789999902
     }
    },
    "sieve_target": {
@@ -403,13 +403,13 @@
   {
    "comparison": {
     "counts": {
-     "grype": 200,
-     "osv-scanner": 211,
-     "sieve": 66,
+     "grype": 203,
+     "osv-scanner": 215,
+     "sieve": 68,
      "trivy": 46
     },
     "kev": [],
-    "missed_by_sieve": 147,
+    "missed_by_sieve": 149,
     "misses": [
      {
       "found_by": [
@@ -767,18 +767,18 @@
     "sieve_only_all": 0,
     "vs_sieve": {
      "grype": {
-      "overlap": 60,
+      "overlap": 62,
       "sieve_only": 6,
-      "tool_only": 140
+      "tool_only": 141
      },
      "osv-scanner": {
-      "overlap": 66,
+      "overlap": 68,
       "sieve_only": 0,
-      "tool_only": 145
+      "tool_only": 147
      },
      "trivy": {
       "overlap": 46,
-      "sieve_only": 20,
+      "sieve_only": 22,
       "tool_only": 0
      }
     }
@@ -786,19 +786,19 @@
    "ref": "ubuntu:focal-20220426@sha256:47f14534bda344d9fe6ffd6effb95eefe579f4be0d508b7445cf77f61a0e5724",
    "runs": {
     "grype": {
-     "peak_kb": 243912,
+     "peak_kb": 230236,
      "rc": 0,
-     "seconds": 2.634603093999999
+     "seconds": 2.9054766319999885
     },
     "osv-scanner": {
-     "peak_kb": 882280,
+     "peak_kb": 800800,
      "rc": 1,
-     "seconds": 7.692495615000041
+     "seconds": 6.672875946000033
     },
     "trivy": {
-     "peak_kb": 188360,
+     "peak_kb": 188044,
      "rc": 0,
-     "seconds": 0.638127991000033
+     "seconds": 0.6412464890000251
     }
    },
    "sieve_target": {
@@ -824,10 +824,10 @@
   {
    "comparison": {
     "counts": {
-     "grype": 301,
-     "osv-scanner": 352,
-     "sieve": 334,
-     "trivy": 239
+     "grype": 305,
+     "osv-scanner": 359,
+     "sieve": 349,
+     "trivy": 256
     },
     "kev": [
      {
@@ -844,122 +844,23 @@
       ]
      }
     ],
-    "missed_by_sieve": 18,
-    "misses": [
-     {
-      "found_by": [
-       "osv-scanner"
-      ],
-      "id": "CVE-2026-2673",
-      "kev": false,
-      "osv_listed": true,
-      "packages": [
-       "libssl3"
-      ],
-      "reason": "unknown: OSV lists this CVE for the installed version, sieve did not report it",
-      "severity": "CRITICAL",
-      "sieve_saw_package": true
-     },
-     {
-      "found_by": [
-       "osv-scanner"
-      ],
-      "id": "CVE-2026-34181",
-      "kev": false,
-      "osv_listed": true,
-      "packages": [
-       "libssl3"
-      ],
-      "reason": "unknown: OSV lists this CVE for the installed version, sieve did not report it",
-      "severity": "CRITICAL",
-      "sieve_saw_package": true
-     },
-     {
-      "found_by": [
-       "osv-scanner"
-      ],
-      "id": "CVE-2026-34183",
-      "kev": false,
-      "osv_listed": true,
-      "packages": [
-       "libssl3"
-      ],
-      "reason": "unknown: OSV lists this CVE for the installed version, sieve did not report it",
-      "severity": "CRITICAL",
-      "sieve_saw_package": true
-     },
-     {
-      "found_by": [
-       "osv-scanner"
-      ],
-      "id": "CVE-2026-42764",
-      "kev": false,
-      "osv_listed": true,
-      "packages": [
-       "libssl3"
-      ],
-      "reason": "unknown: OSV lists this CVE for the installed version, sieve did not report it",
-      "severity": "CRITICAL",
-      "sieve_saw_package": true
-     },
-     {
-      "found_by": [
-       "osv-scanner"
-      ],
-      "id": "CVE-2026-42768",
-      "kev": false,
-      "osv_listed": true,
-      "packages": [
-       "libssl3"
-      ],
-      "reason": "unknown: OSV lists this CVE for the installed version, sieve did not report it",
-      "severity": "CRITICAL",
-      "sieve_saw_package": true
-     },
-     {
-      "found_by": [
-       "osv-scanner"
-      ],
-      "id": "CVE-2026-42769",
-      "kev": false,
-      "osv_listed": true,
-      "packages": [
-       "libssl3"
-      ],
-      "reason": "unknown: OSV lists this CVE for the installed version, sieve did not report it",
-      "severity": "CRITICAL",
-      "sieve_saw_package": true
-     },
-     {
-      "found_by": [
-       "osv-scanner"
-      ],
-      "id": "CVE-2026-5419",
-      "kev": false,
-      "osv_listed": true,
-      "packages": [
-       "libgnutls30"
-      ],
-      "reason": "unknown: OSV lists this CVE for the installed version, sieve did not report it",
-      "severity": "CRITICAL",
-      "sieve_saw_package": true
-     }
-    ],
+    "missed_by_sieve": 10,
+    "misses": [],
     "sieve_only_all": 0,
     "vs_sieve": {
      "grype": {
-      "overlap": 301,
-      "sieve_only": 33,
+      "overlap": 305,
+      "sieve_only": 44,
       "tool_only": 0
      },
      "osv-scanner": {
-      "overlap": 334,
+      "overlap": 349,
       "sieve_only": 0,
-      "tool_only": 18
+      "tool_only": 10
      },
      "trivy": {
-      "overlap": 239,
-      "sieve_only": 95,
+      "overlap": 256,
+      "sieve_only": 93,
       "tool_only": 0
      }
     }
@@ -967,19 +868,19 @@
    "ref": "ubuntu:jammy-20220801@sha256:34fea4f31bf187bc915536831fd0afc9d214755bf700b5cdb1336c82516d154e",
    "runs": {
     "grype": {
-     "peak_kb": 234024,
+     "peak_kb": 224652,
      "rc": 0,
-     "seconds": 2.8517310380000254
+     "seconds": 2.8951304489999643
     },
     "osv-scanner": {
-     "peak_kb": 894320,
+     "peak_kb": 1026992,
      "rc": 1,
-     "seconds": 7.482452808000005
+     "seconds": 7.290638538000053
     },
     "trivy": {
-     "peak_kb": 209316,
+     "peak_kb": 214824,
      "rc": 0,
-     "seconds": 0.695308429000022
+     "seconds": 0.7055663660000278
     }
    },
    "sieve_target": {
@@ -1035,19 +936,19 @@
    "ref": "alpine:3.18.0@sha256:02bb6f428431fbc2809c5d1b41eab5a68350194fb508869a33cb1af4444c9b11",
    "runs": {
     "grype": {
-     "peak_kb": 231192,
+     "peak_kb": 231572,
      "rc": 0,
-     "seconds": 2.559595385000023
+     "seconds": 2.4599259459999985
     },
     "osv-scanner": {
-     "peak_kb": 78720,
+     "peak_kb": 78848,
      "rc": 1,
-     "seconds": 0.9256777449999731
+     "seconds": 1.393262937999964
     },
     "trivy": {
-     "peak_kb": 189492,
+     "peak_kb": 184704,
      "rc": 0,
-     "seconds": 0.15355083299999706
+     "seconds": 0.14962891999999783
     }
    },
    "sieve_target": {
@@ -1191,19 +1092,19 @@
    "ref": "python:3.9.16-slim-buster@sha256:83c6f59ca894629d710ea03243819b8af63e1b074c5a1bdc96f2b8694163e65f",
    "runs": {
     "grype": {
-     "peak_kb": 273492,
+     "peak_kb": 306920,
      "rc": 0,
-     "seconds": 3.210295529000007
+     "seconds": 3.175778228000013
     },
     "osv-scanner": {
-     "peak_kb": 102440,
+     "peak_kb": 100516,
      "rc": 1,
-     "seconds": 3.5411846559999844
+     "seconds": 3.638993121999988
     },
     "trivy": {
-     "peak_kb": 195860,
+     "peak_kb": 194320,
      "rc": 0,
-     "seconds": 0.7411920619999819
+     "seconds": 0.7429673860000321
     }
    },
    "sieve_target": {
@@ -1382,19 +1283,19 @@
    "ref": "node:16.20.0-alpine3.17@sha256:01b4c77bab0eec8c12c15ca96d1da583ee61d3bd710432d6fa5d0bf9132ae5e0",
    "runs": {
     "grype": {
-     "peak_kb": 373064,
+     "peak_kb": 331488,
      "rc": 0,
-     "seconds": 5.410510729999999
+     "seconds": 5.412554485999976
     },
     "osv-scanner": {
-     "peak_kb": 86532,
+     "peak_kb": 86636,
      "rc": 1,
-     "seconds": 3.262111900999969
+     "seconds": 3.8274353540000448
     },
     "trivy": {
-     "peak_kb": 372796,
+     "peak_kb": 375316,
      "rc": 0,
-     "seconds": 0.8917114379999589
+     "seconds": 0.894566019000024
     }
    },
    "sieve_target": {
@@ -1418,45 +1319,45 @@
    }
   }
  ],
- "kev_count": 1790,
- "kev_version": "2026.11.23",
+ "kev_count": 1808,
+ "kev_version": "2026.11.27",
  "runner": "GitHub Actions (ubuntu26, 4 CPUs)",
  "tools": {
   "grype": {
    "command": "grype docker-archive:<image.tar> -o json",
-   "note": "DB update 87s",
-   "peak_kb": 373064,
-   "seconds": 25.375652895000087,
+   "note": "DB update 88s",
+   "peak_kb": 331488,
+   "seconds": 25.474691498999903,
    "version": "0.119.0"
   },
   "osv-scanner": {
    "command": "osv-scanner scan image --archive <image.tar> --format json --all-vulns",
    "note": "queries OSV.dev online, no local DB",
-   "peak_kb": 894320,
-   "seconds": 37.03277124499999,
+   "peak_kb": 1026992,
+   "seconds": 30.715028335000113,
    "version": "2.6.0"
   },
   "sieve": {
    "command": "sieve containers --json --limit 0",
    "note": "queries OSV.dev online, cold cache; one run over all images",
-   "peak_kb": 124948,
-   "seconds": 32.43932666200001,
+   "peak_kb": 126508,
+   "seconds": 35.99429745100002,
    "version": "0.6.0"
   },
   "trivy": {
    "command": "trivy image --input <image.tar> --format json --list-all-pkgs --scanners vuln --skip-db-update --quiet",
-   "note": "DB download 5.8s",
-   "peak_kb": 372796,
-   "seconds": 5.189185624000004,
+   "note": "DB download 5.7s",
+   "peak_kb": 375316,
+   "seconds": 5.222786894000137,
    "version": "0.74.0"
   }
  },
  "totals": {
   "found": {
-   "grype": 1386,
-   "osv-scanner": 960,
-   "sieve": 816,
-   "trivy": 1022
+   "grype": 1396,
+   "osv-scanner": 972,
+   "sieve": 834,
+   "trivy": 1044
   },
   "images_ok": {
    "grype": 8,
@@ -1471,8 +1372,8 @@
    "sieve": 3,
    "trivy": 3
   },
-  "missed": 767,
-  "missed_critical": 52,
+  "missed": 764,
+  "missed_critical": 45,
   "missed_kev": 2,
   "sieve_only": 0
  }

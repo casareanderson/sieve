@@ -1,13 +1,13 @@
 # sieve benchmark results
 
-Generated 2026-11-23 16:07 UTC by [`bench/run.py`](run.py) on GitHub Actions (ubuntu26, 4 CPUs). This file is overwritten by the weekly [bench workflow](../.github/workflows/bench.yml); don't edit it by hand. Raw numbers: [`results.json`](results.json).
+Generated 2026-11-30 17:03 UTC by [`bench/run.py`](run.py) on GitHub Actions (ubuntu26, 4 CPUs). This file is overwritten by the weekly [bench workflow](../.github/workflows/bench.yml); don't edit it by hand. Raw numbers: [`results.json`](results.json).
 
 ## Summary
 
 - **8 images**, deliberately old, pinned by digest ([`images.txt`](images.txt)).
-- **Distinct CVEs per image, summed:** sieve 816, trivy 1022, grype 1386, osv-scanner 960. More is not automatically better: tools differ in what they count (see *How to read this*).
+- **Distinct CVEs per image, summed:** sieve 834, trivy 1044, grype 1396, osv-scanner 972. More is not automatically better: tools differ in what they count (see *How to read this*).
 - **CISA KEV:** 5 known-exploited (image, CVE) pairs found by at least one tool. Caught: sieve 3, trivy 3, grype 5, osv-scanner 3.
-- **sieve missed** 767 (image, CVE) pairs that at least one other tool reported; 2 of them are in KEV and 52 more are rated CRITICAL by another tool (listed under *Where sieve misses*). sieve reported 0 that no other tool did.
+- **sieve missed** 764 (image, CVE) pairs that at least one other tool reported; 2 of them are in KEV and 45 more are rated CRITICAL by another tool (listed under *Where sieve misses*). sieve reported 0 that no other tool did.
 
 ## How to read this
 
@@ -21,10 +21,10 @@ Generated 2026-11-23 16:07 UTC by [`bench/run.py`](run.py) on GitHub Actions (ub
 
 | tool | version | total scan time | peak memory | notes |
 |---|---|---|---|---|
-| sieve | 0.6.0 | 32s | 122 MB | queries OSV.dev online, cold cache; one run over all images |
-| trivy | 0.74.0 | 5.2s | 364 MB | DB download 5.8s |
-| grype | 0.119.0 | 25s | 364 MB | DB update 87s |
-| osv-scanner | 2.6.0 | 37s | 873 MB | queries OSV.dev online, no local DB |
+| sieve | 0.6.0 | 36s | 124 MB | queries OSV.dev online, cold cache; one run over all images |
+| trivy | 0.74.0 | 5.2s | 367 MB | DB download 5.7s |
+| grype | 0.119.0 | 25s | 324 MB | DB update 88s |
+| osv-scanner | 2.6.0 | 31s | 1003 MB | queries OSV.dev online, no local DB |
 
 Peak memory is the largest per-image peak resident set size from `/usr/bin/time -v` (for sieve, the single run including its container collector).
 
@@ -48,7 +48,7 @@ Peak memory is the largest per-image peak resident set size from `/usr/bin/time 
 | tool | CVEs | in both (with sieve) | sieve only | this tool only | KEV caught |
 |---|---|---|---|---|---|
 | sieve | 91 | | | | 1/1 |
-| trivy | 320 | 91 | 0 | 229 | 1/1 |
+| trivy | 323 | 91 | 0 | 232 | 1/1 |
 | grype | 214 | 91 | 0 | 123 | 1/1 |
 | osv-scanner | 96 | 91 | 0 | 5 | 1/1 |
 
@@ -64,10 +64,10 @@ Known-exploited CVEs found by any tool:
 
 | tool | CVEs | in both (with sieve) | sieve only | this tool only | KEV caught |
 |---|---|---|---|---|---|
-| sieve | 204 | | | | 1/1 |
-| trivy | 218 | 201 | 3 | 17 | 1/1 |
-| grype | 200 | 200 | 4 | 0 | 1/1 |
-| osv-scanner | 208 | 204 | 0 | 4 | 1/1 |
+| sieve | 205 | | | | 1/1 |
+| trivy | 220 | 204 | 1 | 16 | 1/1 |
+| grype | 203 | 203 | 2 | 0 | 1/1 |
+| osv-scanner | 209 | 205 | 0 | 4 | 1/1 |
 
 Known-exploited CVEs found by any tool:
 
@@ -81,10 +81,10 @@ Known-exploited CVEs found by any tool:
 
 | tool | CVEs | in both (with sieve) | sieve only | this tool only | KEV caught |
 |---|---|---|---|---|---|
-| sieve | 66 | | | | 0/0 |
-| trivy | 46 | 46 | 20 | 0 | 0/0 |
-| grype | 200 | 60 | 6 | 140 | 0/0 |
-| osv-scanner | 211 | 66 | 0 | 145 | 0/0 |
+| sieve | 68 | | | | 0/0 |
+| trivy | 46 | 46 | 22 | 0 | 0/0 |
+| grype | 203 | 62 | 6 | 141 | 0/0 |
+| osv-scanner | 215 | 68 | 0 | 147 | 0/0 |
 
 ### ubuntu-jammy-20220801
 
@@ -92,10 +92,10 @@ Known-exploited CVEs found by any tool:
 
 | tool | CVEs | in both (with sieve) | sieve only | this tool only | KEV caught |
 |---|---|---|---|---|---|
-| sieve | 334 | | | | 1/1 |
-| trivy | 239 | 239 | 95 | 0 | 1/1 |
-| grype | 301 | 301 | 33 | 0 | 1/1 |
-| osv-scanner | 352 | 334 | 0 | 18 | 1/1 |
+| sieve | 349 | | | | 1/1 |
+| trivy | 256 | 256 | 93 | 0 | 1/1 |
+| grype | 305 | 305 | 44 | 0 | 1/1 |
+| osv-scanner | 359 | 349 | 0 | 10 | 1/1 |
 
 Known-exploited CVEs found by any tool:
 
@@ -196,14 +196,7 @@ KEV and CRITICAL CVEs at least one other tool reported and sieve did not. *sieve
 | ubuntu-focal-20220426 | CVE-2026-57432 |  | CRITICAL | perl-base | grype, osv-scanner | yes | yes | unknown: OSV lists this CVE for the installed version, sieve did not report it |
 | ubuntu-focal-20220426 | CVE-2026-57433 |  | CRITICAL | perl-base | grype, osv-scanner | yes | yes | unknown: OSV lists this CVE for the installed version, sieve did not report it |
 | ubuntu-focal-20220426 | CVE-2026-8376 |  | CRITICAL | perl-base | grype, osv-scanner | yes | yes | unknown: OSV lists this CVE for the installed version, sieve did not report it |
-| ubuntu-jammy-20220801 | CVE-2026-2673 |  | CRITICAL | libssl3 | osv-scanner | yes | yes | unknown: OSV lists this CVE for the installed version, sieve did not report it |
-| ubuntu-jammy-20220801 | CVE-2026-34181 |  | CRITICAL | libssl3 | osv-scanner | yes | yes | unknown: OSV lists this CVE for the installed version, sieve did not report it |
-| ubuntu-jammy-20220801 | CVE-2026-34183 |  | CRITICAL | libssl3 | osv-scanner | yes | yes | unknown: OSV lists this CVE for the installed version, sieve did not report it |
-| ubuntu-jammy-20220801 | CVE-2026-42764 |  | CRITICAL | libssl3 | osv-scanner | yes | yes | unknown: OSV lists this CVE for the installed version, sieve did not report it |
-| ubuntu-jammy-20220801 | CVE-2026-42768 |  | CRITICAL | libssl3 | osv-scanner | yes | yes | unknown: OSV lists this CVE for the installed version, sieve did not report it |
-| ubuntu-jammy-20220801 | CVE-2026-42769 |  | CRITICAL | libssl3 | osv-scanner | yes | yes | unknown: OSV lists this CVE for the installed version, sieve did not report it |
-| ubuntu-jammy-20220801 | CVE-2026-5419 |  | CRITICAL | libgnutls30 | osv-scanner | yes | yes | unknown: OSV lists this CVE for the installed version, sieve did not report it |
 
 ---
 
-KEV catalog version 2026.11.23 (1790 entries). Reproduce: run the bench workflow, or see the top of `bench/run.py`.
+KEV catalog version 2026.11.27 (1808 entries). Reproduce: run the bench workflow, or see the top of `bench/run.py`.
