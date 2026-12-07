@@ -1,6 +1,6 @@
 {
  "errors": [],
- "generated": "2026-11-30 17:03 UTC",
+ "generated": "2026-12-07 17:10 UTC",
  "images": [
   {
    "comparison": {
@@ -65,19 +65,19 @@
    "ref": "debian:10.13-slim@sha256:bb3dc79fddbca7e8903248ab916bb775c96ec61014b3d02b4f06043b604726dc",
    "runs": {
     "grype": {
-     "peak_kb": 247520,
+     "peak_kb": 260800,
      "rc": 0,
-     "seconds": 2.6615165119999915
+     "seconds": 1.5826550169999791
     },
     "osv-scanner": {
-     "peak_kb": 80936,
+     "peak_kb": 79824,
      "rc": 1,
-     "seconds": 2.3311031900000216
+     "seconds": 1.7966903989999992
     },
     "trivy": {
-     "peak_kb": 186072,
+     "peak_kb": 185156,
      "rc": 0,
-     "seconds": 0.6573988360000271
+     "seconds": 0.4126549570000009
     }
    },
    "sieve_target": {
@@ -106,7 +106,7 @@
      "grype": 214,
      "osv-scanner": 96,
      "sieve": 91,
-     "trivy": 323
+     "trivy": 329
     },
     "kev": [
      {
@@ -123,7 +123,7 @@
       ]
      }
     ],
-    "missed_by_sieve": 234,
+    "missed_by_sieve": 240,
     "misses": [
      {
       "found_by": [
@@ -276,26 +276,26 @@
      "trivy": {
       "overlap": 91,
       "sieve_only": 0,
-      "tool_only": 232
+      "tool_only": 238
      }
     }
    },
    "ref": "debian:11.6-slim@sha256:9404b05bd09b57c76eccc0c5505b3c88b5feccac808d9b193a4fbac87bb44745",
    "runs": {
     "grype": {
-     "peak_kb": 257380,
+     "peak_kb": 253320,
      "rc": 0,
-     "seconds": 3.150003255999991
+     "seconds": 1.7849621590000027
     },
     "osv-scanner": {
-     "peak_kb": 81248,
+     "peak_kb": 79284,
      "rc": 1,
-     "seconds": 2.587986791999981
+     "seconds": 3.5773935429999995
     },
     "trivy": {
-     "peak_kb": 220328,
+     "peak_kb": 233444,
      "rc": 0,
-     "seconds": 0.7495216990000131
+     "seconds": 0.48379394500000217
     }
    },
    "sieve_target": {
@@ -321,10 +321,10 @@
   {
    "comparison": {
     "counts": {
-     "grype": 203,
-     "osv-scanner": 209,
-     "sieve": 205,
-     "trivy": 220
+     "grype": 201,
+     "osv-scanner": 207,
+     "sieve": 203,
+     "trivy": 221
     },
     "kev": [
      {
@@ -341,43 +341,43 @@
       ]
      }
     ],
-    "missed_by_sieve": 16,
+    "missed_by_sieve": 19,
     "misses": [],
     "sieve_only_all": 0,
     "vs_sieve": {
      "grype": {
-      "overlap": 203,
+      "overlap": 201,
       "sieve_only": 2,
       "tool_only": 0
      },
      "osv-scanner": {
-      "overlap": 205,
+      "overlap": 203,
       "sieve_only": 0,
       "tool_only": 4
      },
      "trivy": {
-      "overlap": 204,
+      "overlap": 202,
       "sieve_only": 1,
-      "tool_only": 16
+      "tool_only": 19
      }
     }
    },
    "ref": "debian:12.0-slim@sha256:9bd077d2f77c754f4f7f5ee9e6ded9ff1dff92c6dce877754da21b917c122c77",
    "runs": {
     "grype": {
-     "peak_kb": 253156,
+     "peak_kb": 235856,
      "rc": 0,
-     "seconds": 2.81430598999998
+     "seconds": 1.7269749040000022
     },
     "osv-scanner": {
-     "peak_kb": 97388,
+     "peak_kb": 97688,
      "rc": 1,
-     "seconds": 2.9727324550000276
+     "seconds": 7.597912886000017
     },
     "trivy": {
-     "peak_kb": 208116,
+     "peak_kb": 212516,
      "rc": 0,
-     "seconds": 0.6818911789999902
+     "seconds": 0.49112226200000464
     }
    },
    "sieve_target": {
@@ -403,13 +403,13 @@
   {
    "comparison": {
     "counts": {
-     "grype": 203,
-     "osv-scanner": 215,
-     "sieve": 68,
+     "grype": 199,
+     "osv-scanner": 210,
+     "sieve": 67,
      "trivy": 46
     },
     "kev": [],
-    "missed_by_sieve": 149,
+    "missed_by_sieve": 146,
     "misses": [
      {
       "found_by": [
@@ -767,18 +767,18 @@
     "sieve_only_all": 0,
     "vs_sieve": {
      "grype": {
-      "overlap": 62,
+      "overlap": 61,
       "sieve_only": 6,
-      "tool_only": 141
+      "tool_only": 138
      },
      "osv-scanner": {
-      "overlap": 68,
+      "overlap": 67,
       "sieve_only": 0,
-      "tool_only": 147
+      "tool_only": 143
      },
      "trivy": {
       "overlap": 46,
-      "sieve_only": 22,
+      "sieve_only": 21,
       "tool_only": 0
      }
     }
@@ -786,19 +786,19 @@
    "ref": "ubuntu:focal-20220426@sha256:47f14534bda344d9fe6ffd6effb95eefe579f4be0d508b7445cf77f61a0e5724",
    "runs": {
     "grype": {
-     "peak_kb": 230236,
+     "peak_kb": 245340,
      "rc": 0,
-     "seconds": 2.9054766319999885
+     "seconds": 1.4866430930000263
     },
     "osv-scanner": {
-     "peak_kb": 800800,
+     "peak_kb": 924552,
      "rc": 1,
-     "seconds": 6.672875946000033
+     "seconds": 4.814294361999998
     },
     "trivy": {
-     "peak_kb": 188044,
+     "peak_kb": 186392,
      "rc": 0,
-     "seconds": 0.6412464890000251
+     "seconds": 0.42184942099999034
     }
    },
    "sieve_target": {
@@ -824,10 +824,10 @@
   {
    "comparison": {
     "counts": {
-     "grype": 305,
-     "osv-scanner": 359,
-     "sieve": 349,
-     "trivy": 256
+     "grype": 299,
+     "osv-scanner": 355,
+     "sieve": 345,
+     "trivy": 274
     },
     "kev": [
      {
@@ -844,23 +844,23 @@
       ]
      }
     ],
-    "missed_by_sieve": 10,
+    "missed_by_sieve": 13,
     "misses": [],
     "sieve_only_all": 0,
     "vs_sieve": {
      "grype": {
-      "overlap": 305,
-      "sieve_only": 44,
-      "tool_only": 0
+      "overlap": 296,
+      "sieve_only": 49,
+      "tool_only": 3
      },
      "osv-scanner": {
-      "overlap": 349,
+      "overlap": 345,
       "sieve_only": 0,
       "tool_only": 10
      },
      "trivy": {
-      "overlap": 256,
-      "sieve_only": 93,
+      "overlap": 274,
+      "sieve_only": 71,
       "tool_only": 0
      }
     }
@@ -868,19 +868,19 @@
    "ref": "ubuntu:jammy-20220801@sha256:34fea4f31bf187bc915536831fd0afc9d214755bf700b5cdb1336c82516d154e",
    "runs": {
     "grype": {
-     "peak_kb": 224652,
+     "peak_kb": 249788,
      "rc": 0,
-     "seconds": 2.8951304489999643
+     "seconds": 1.614978155000017
     },
     "osv-scanner": {
-     "peak_kb": 1026992,
+     "peak_kb": 880608,
      "rc": 1,
-     "seconds": 7.290638538000053
+     "seconds": 6.158665627000005
     },
     "trivy": {
-     "peak_kb": 214824,
+     "peak_kb": 220264,
      "rc": 0,
-     "seconds": 0.7055663660000278
+     "seconds": 0.4596089200000222
     }
    },
    "sieve_target": {
@@ -936,19 +936,19 @@
    "ref": "alpine:3.18.0@sha256:02bb6f428431fbc2809c5d1b41eab5a68350194fb508869a33cb1af4444c9b11",
    "runs": {
     "grype": {
-     "peak_kb": 231572,
+     "peak_kb": 234628,
      "rc": 0,
-     "seconds": 2.4599259459999985
+     "seconds": 1.310349776999999
     },
     "osv-scanner": {
-     "peak_kb": 78848,
+     "peak_kb": 79172,
      "rc": 1,
-     "seconds": 1.393262937999964
+     "seconds": 1.3951518350000072
     },
     "trivy": {
-     "peak_kb": 184704,
+     "peak_kb": 182884,
      "rc": 0,
-     "seconds": 0.14962891999999783
+     "seconds": 0.09156434499999477
     }
    },
    "sieve_target": {
@@ -974,13 +974,13 @@
   {
    "comparison": {
     "counts": {
-     "grype": 205,
+     "grype": 206,
      "osv-scanner": 37,
      "sieve": 34,
      "trivy": 79
     },
     "kev": [],
-    "missed_by_sieve": 175,
+    "missed_by_sieve": 176,
     "misses": [
      {
       "found_by": [
@@ -1075,7 +1075,7 @@
      "grype": {
       "overlap": 34,
       "sieve_only": 0,
-      "tool_only": 171
+      "tool_only": 172
      },
      "osv-scanner": {
       "overlap": 34,
@@ -1092,19 +1092,19 @@
    "ref": "python:3.9.16-slim-buster@sha256:83c6f59ca894629d710ea03243819b8af63e1b074c5a1bdc96f2b8694163e65f",
    "runs": {
     "grype": {
-     "peak_kb": 306920,
+     "peak_kb": 267920,
      "rc": 0,
-     "seconds": 3.175778228000013
+     "seconds": 1.9284451869999941
     },
     "osv-scanner": {
-     "peak_kb": 100516,
+     "peak_kb": 99180,
      "rc": 1,
-     "seconds": 3.638993121999988
+     "seconds": 2.950546056999997
     },
     "trivy": {
-     "peak_kb": 194320,
+     "peak_kb": 195808,
      "rc": 0,
-     "seconds": 0.7429673860000321
+     "seconds": 0.4744277719999843
     }
    },
    "sieve_target": {
@@ -1130,10 +1130,10 @@
   {
    "comparison": {
     "counts": {
-     "grype": 163,
+     "grype": 176,
      "osv-scanner": 30,
-     "sieve": 61,
-     "trivy": 61
+     "sieve": 75,
+     "trivy": 73
     },
     "kev": [
      {
@@ -1155,7 +1155,7 @@
       ]
      }
     ],
-    "missed_by_sieve": 102,
+    "missed_by_sieve": 103,
     "misses": [
      {
       "found_by": [
@@ -1261,21 +1261,21 @@
       "sieve_saw_package": true
      }
     ],
-    "sieve_only_all": 0,
+    "sieve_only_all": 2,
     "vs_sieve": {
      "grype": {
-      "overlap": 61,
-      "sieve_only": 0,
-      "tool_only": 102
+      "overlap": 73,
+      "sieve_only": 2,
+      "tool_only": 103
      },
      "osv-scanner": {
       "overlap": 30,
-      "sieve_only": 31,
+      "sieve_only": 45,
       "tool_only": 0
      },
      "trivy": {
-      "overlap": 61,
-      "sieve_only": 0,
+      "overlap": 73,
+      "sieve_only": 2,
       "tool_only": 0
      }
     }
@@ -1283,19 +1283,19 @@
    "ref": "node:16.20.0-alpine3.17@sha256:01b4c77bab0eec8c12c15ca96d1da583ee61d3bd710432d6fa5d0bf9132ae5e0",
    "runs": {
     "grype": {
-     "peak_kb": 331488,
+     "peak_kb": 340904,
      "rc": 0,
-     "seconds": 5.412554485999976
+     "seconds": 3.0165552420000097
     },
     "osv-scanner": {
-     "peak_kb": 86636,
+     "peak_kb": 88332,
      "rc": 1,
-     "seconds": 3.8274353540000448
+     "seconds": 2.471543596999993
     },
     "trivy": {
-     "peak_kb": 375316,
+     "peak_kb": 375236,
      "rc": 0,
-     "seconds": 0.894566019000024
+     "seconds": 0.594970509999996
     }
    },
    "sieve_target": {
@@ -1319,45 +1319,45 @@
    }
   }
  ],
- "kev_count": 1808,
- "kev_version": "2026.11.27",
+ "kev_count": 1814,
+ "kev_version": "2026.12.04",
  "runner": "GitHub Actions (ubuntu26, 4 CPUs)",
  "tools": {
   "grype": {
    "command": "grype docker-archive:<image.tar> -o json",
-   "note": "DB update 88s",
-   "peak_kb": 331488,
-   "seconds": 25.474691498999903,
+   "note": "DB update 56s",
+   "peak_kb": 340904,
+   "seconds": 14.45156353400003,
    "version": "0.119.0"
   },
   "osv-scanner": {
    "command": "osv-scanner scan image --archive <image.tar> --format json --all-vulns",
    "note": "queries OSV.dev online, no local DB",
-   "peak_kb": 1026992,
-   "seconds": 30.715028335000113,
+   "peak_kb": 924552,
+   "seconds": 30.762198306000016,
    "version": "2.6.0"
   },
   "sieve": {
    "command": "sieve containers --json --limit 0",
    "note": "queries OSV.dev online, cold cache; one run over all images",
-   "peak_kb": 126508,
-   "seconds": 35.99429745100002,
+   "peak_kb": 123968,
+   "seconds": 33.912950038000005,
    "version": "0.6.0"
   },
   "trivy": {
    "command": "trivy image --input <image.tar> --format json --list-all-pkgs --scanners vuln --skip-db-update --quiet",
-   "note": "DB download 5.7s",
-   "peak_kb": 375316,
-   "seconds": 5.222786894000137,
+   "note": "DB download 4.5s",
+   "peak_kb": 375236,
+   "seconds": 3.4299921319999953,
    "version": "0.74.0"
   }
  },
  "totals": {
   "found": {
-   "grype": 1396,
-   "osv-scanner": 972,
-   "sieve": 834,
-   "trivy": 1044
+   "grype": 1398,
+   "osv-scanner": 961,
+   "sieve": 841,
+   "trivy": 1081
   },
   "images_ok": {
    "grype": 8,
@@ -1372,9 +1372,9 @@
    "sieve": 3,
    "trivy": 3
   },
-  "missed": 764,
+  "missed": 775,
   "missed_critical": 45,
   "missed_kev": 2,
-  "sieve_only": 0
+  "sieve_only": 2
  }
 }

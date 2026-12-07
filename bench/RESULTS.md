@@ -1,13 +1,13 @@
 # sieve benchmark results
 
-Generated 2026-11-30 17:03 UTC by [`bench/run.py`](run.py) on GitHub Actions (ubuntu26, 4 CPUs). This file is overwritten by the weekly [bench workflow](../.github/workflows/bench.yml); don't edit it by hand. Raw numbers: [`results.json`](results.json).
+Generated 2026-12-07 17:10 UTC by [`bench/run.py`](run.py) on GitHub Actions (ubuntu26, 4 CPUs). This file is overwritten by the weekly [bench workflow](../.github/workflows/bench.yml); don't edit it by hand. Raw numbers: [`results.json`](results.json).
 
 ## Summary
 
 - **8 images**, deliberately old, pinned by digest ([`images.txt`](images.txt)).
-- **Distinct CVEs per image, summed:** sieve 834, trivy 1044, grype 1396, osv-scanner 972. More is not automatically better: tools differ in what they count (see *How to read this*).
+- **Distinct CVEs per image, summed:** sieve 841, trivy 1081, grype 1398, osv-scanner 961. More is not automatically better: tools differ in what they count (see *How to read this*).
 - **CISA KEV:** 5 known-exploited (image, CVE) pairs found by at least one tool. Caught: sieve 3, trivy 3, grype 5, osv-scanner 3.
-- **sieve missed** 764 (image, CVE) pairs that at least one other tool reported; 2 of them are in KEV and 45 more are rated CRITICAL by another tool (listed under *Where sieve misses*). sieve reported 0 that no other tool did.
+- **sieve missed** 775 (image, CVE) pairs that at least one other tool reported; 2 of them are in KEV and 45 more are rated CRITICAL by another tool (listed under *Where sieve misses*). sieve reported 2 that no other tool did.
 
 ## How to read this
 
@@ -21,10 +21,10 @@ Generated 2026-11-30 17:03 UTC by [`bench/run.py`](run.py) on GitHub Actions (ub
 
 | tool | version | total scan time | peak memory | notes |
 |---|---|---|---|---|
-| sieve | 0.6.0 | 36s | 124 MB | queries OSV.dev online, cold cache; one run over all images |
-| trivy | 0.74.0 | 5.2s | 367 MB | DB download 5.7s |
-| grype | 0.119.0 | 25s | 324 MB | DB update 88s |
-| osv-scanner | 2.6.0 | 31s | 1003 MB | queries OSV.dev online, no local DB |
+| sieve | 0.6.0 | 34s | 121 MB | queries OSV.dev online, cold cache; one run over all images |
+| trivy | 0.74.0 | 3.4s | 366 MB | DB download 4.5s |
+| grype | 0.119.0 | 14s | 333 MB | DB update 56s |
+| osv-scanner | 2.6.0 | 31s | 903 MB | queries OSV.dev online, no local DB |
 
 Peak memory is the largest per-image peak resident set size from `/usr/bin/time -v` (for sieve, the single run including its container collector).
 
@@ -48,7 +48,7 @@ Peak memory is the largest per-image peak resident set size from `/usr/bin/time 
 | tool | CVEs | in both (with sieve) | sieve only | this tool only | KEV caught |
 |---|---|---|---|---|---|
 | sieve | 91 | | | | 1/1 |
-| trivy | 323 | 91 | 0 | 232 | 1/1 |
+| trivy | 329 | 91 | 0 | 238 | 1/1 |
 | grype | 214 | 91 | 0 | 123 | 1/1 |
 | osv-scanner | 96 | 91 | 0 | 5 | 1/1 |
 
@@ -64,10 +64,10 @@ Known-exploited CVEs found by any tool:
 
 | tool | CVEs | in both (with sieve) | sieve only | this tool only | KEV caught |
 |---|---|---|---|---|---|
-| sieve | 205 | | | | 1/1 |
-| trivy | 220 | 204 | 1 | 16 | 1/1 |
-| grype | 203 | 203 | 2 | 0 | 1/1 |
-| osv-scanner | 209 | 205 | 0 | 4 | 1/1 |
+| sieve | 203 | | | | 1/1 |
+| trivy | 221 | 202 | 1 | 19 | 1/1 |
+| grype | 201 | 201 | 2 | 0 | 1/1 |
+| osv-scanner | 207 | 203 | 0 | 4 | 1/1 |
 
 Known-exploited CVEs found by any tool:
 
@@ -81,10 +81,10 @@ Known-exploited CVEs found by any tool:
 
 | tool | CVEs | in both (with sieve) | sieve only | this tool only | KEV caught |
 |---|---|---|---|---|---|
-| sieve | 68 | | | | 0/0 |
-| trivy | 46 | 46 | 22 | 0 | 0/0 |
-| grype | 203 | 62 | 6 | 141 | 0/0 |
-| osv-scanner | 215 | 68 | 0 | 147 | 0/0 |
+| sieve | 67 | | | | 0/0 |
+| trivy | 46 | 46 | 21 | 0 | 0/0 |
+| grype | 199 | 61 | 6 | 138 | 0/0 |
+| osv-scanner | 210 | 67 | 0 | 143 | 0/0 |
 
 ### ubuntu-jammy-20220801
 
@@ -92,10 +92,10 @@ Known-exploited CVEs found by any tool:
 
 | tool | CVEs | in both (with sieve) | sieve only | this tool only | KEV caught |
 |---|---|---|---|---|---|
-| sieve | 349 | | | | 1/1 |
-| trivy | 256 | 256 | 93 | 0 | 1/1 |
-| grype | 305 | 305 | 44 | 0 | 1/1 |
-| osv-scanner | 359 | 349 | 0 | 10 | 1/1 |
+| sieve | 345 | | | | 1/1 |
+| trivy | 274 | 274 | 71 | 0 | 1/1 |
+| grype | 299 | 296 | 49 | 3 | 1/1 |
+| osv-scanner | 355 | 345 | 0 | 10 | 1/1 |
 
 Known-exploited CVEs found by any tool:
 
@@ -122,7 +122,7 @@ Known-exploited CVEs found by any tool:
 |---|---|---|---|---|---|
 | sieve | 34 | | | | 0/0 |
 | trivy | 79 | 34 | 0 | 45 | 0/0 |
-| grype | 205 | 34 | 0 | 171 | 0/0 |
+| grype | 206 | 34 | 0 | 172 | 0/0 |
 | osv-scanner | 37 | 34 | 0 | 3 | 0/0 |
 
 ### node-16.20.0-alpine3.17
@@ -131,10 +131,10 @@ Known-exploited CVEs found by any tool:
 
 | tool | CVEs | in both (with sieve) | sieve only | this tool only | KEV caught |
 |---|---|---|---|---|---|
-| sieve | 61 | | | | 0/2 |
-| trivy | 61 | 61 | 0 | 0 | 0/2 |
-| grype | 163 | 61 | 0 | 102 | 2/2 |
-| osv-scanner | 30 | 30 | 31 | 0 | 0/2 |
+| sieve | 75 | | | | 0/2 |
+| trivy | 73 | 73 | 2 | 0 | 0/2 |
+| grype | 176 | 73 | 2 | 103 | 2/2 |
+| osv-scanner | 30 | 30 | 45 | 0 | 0/2 |
 
 Known-exploited CVEs found by any tool:
 
@@ -199,4 +199,4 @@ KEV and CRITICAL CVEs at least one other tool reported and sieve did not. *sieve
 
 ---
 
-KEV catalog version 2026.11.27 (1808 entries). Reproduce: run the bench workflow, or see the top of `bench/run.py`.
+KEV catalog version 2026.12.04 (1814 entries). Reproduce: run the bench workflow, or see the top of `bench/run.py`.
