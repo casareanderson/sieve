@@ -1,5 +1,30 @@
 # Changelog
 
+## 0.7.0 (unreleased)
+
+### ESP32 firmware dependencies (`sieve path` on `platformio.ini`)
+
+- `sieve path` reads `platformio.ini`: `[env]` and `[env:NAME]`, `extends` (cycles cut), `${section.key}`,
+  `${env:NAME.key}`, `${env.key}` and `${this.key}` interpolation, `extra_configs`, `platform`, `framework`,
+  `platform_packages` overrides and every `lib_deps` form (registry, ranges, git and archive URLs, local paths).
+  When the project has been built, `.pio/libdeps/<env>/` gives the installed versions (`.piopm`, then
+  `library.json`, then `library.properties`) and adds libraries pulled in by other libraries. `.pio/` is no longer
+  walked file by file.
+- OSV has no PlatformIO ecosystem, so a hand-checked map (`sieve/embedded.py`) follows the build to the C code in
+  it: espressif32 6.5.0-6.12.0 → arduino-esp32 / ESP-IDF → mbedTLS, and LibSSH-ESP32 5.5.0-5.10.0 → libssh. Those
+  upstream releases are asked about by their tagged commit (`{"commit": sha}`). OSV's mbedTLS 2.28.x data is badly
+  incomplete, so the Mbed TLS project's own advisories (2023-10 to 2026-11) are merged in as a curated table, the
+  way Alpine's secdb is.
+- Findings say how the library got into the build (`via`, e.g. `espressif32@6.7.0 → arduino-esp32 2.0.16 → ESP-IDF
+  4.4.7 → mbedTLS 2.28.7`) and have the status `fixed upstream (check vendor release)` or `affected (upstream git;
+  check vendor release)`: Espressif's mbedTLS fork carries backports, so a finding may already be fixed there.
+- The target's notes and its new `coverage` list in `--json` name every component that was checked and every one
+  that wasn't (ESP-IDF itself, lwIP, unmapped libraries, ranges, forks) with the reason. Unmapped libraries don't
+  make the scan partial, so `--new` still saves a baseline.
+- Privacy: only the upstream commits in sieve's own map are sent to OSV, never a repository URL or commit taken from
+  the scanned project.
+- `osv.match()` takes `extra_fixes=` for curated advisories OSV lacks.
+
 ## 0.6.0 (2026-10-15)
 
 ### Plain-text secrets (`sieve secrets`, and part of `host`, `all`, `remote`)
