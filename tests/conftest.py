@@ -30,12 +30,17 @@ class FakeSession:
         self.fail_ids = set(fail_ids)
         self.gets = []
         self.posts = 0
+        self.queries = []               # every query body sent, so tests can check what left the machine
 
     def post(self, url, json=None, timeout=None):
         self.posts += 1
         res = []
         for q in json["queries"]:
-            key = (q["package"]["ecosystem"], q["package"]["name"], q["version"])
+            self.queries.append(q)
+            if "commit" in q:               # {"commit": sha}: hits keyed ("GIT", "commit:<sha>")
+                key = ("GIT", "commit:" + q["commit"])
+            else:
+                key = (q["package"]["ecosystem"], q["package"]["name"], q["version"])
             ids = self.hits.get(key, [])
             res.append({"vulns": [{"id": i, "modified": self.vulns.get(i, {}).get("modified", "m")} for i in ids]})
         return Resp(200, {"results": res})

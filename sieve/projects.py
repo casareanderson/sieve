@@ -9,6 +9,8 @@
   requirements*.txt                         `name==version` pins only (ranges can't be matched to one version)
   poetry.lock, uv.lock                      [[package]] name + version
   site-packages / dist-packages             *.dist-info METADATA, so a virtualenv is covered too
+  platformio.ini (+ .pio/libdeps)           ESP32 firmware: the C libraries the platform and lib_deps bundle, checked
+                                            upstream where sieve knows the chain (platformio.py, embedded.py)
 
 The same (ecosystem, name, version) found in several places is asked about once. A lockfile that exists but can't
 be read (an unknown pnpm lockfileVersion, broken JSON) is reported in the target's notes and marks it partial: an
@@ -18,7 +20,7 @@ import json
 import os
 import re
 
-from . import osv
+from . import osv, platformio
 # standard library only and shared with the standalone collector, so `sieve remote` reads node_modules the same way
 from .collect import NOT_A_VERSION as _NOT_A_VERSION, node_modules  # noqa: F401
 from .sources import Target
@@ -205,7 +207,7 @@ def scan_path(root, depth=8):
         t.status = "error"
         t.notes.append(f"{root}: not a directory")
         return t
-    found, read = set(), {}
+    found, read, firmware, pio_notes = set(), {}, [], []
     base = root.rstrip(os.sep).count(os.sep)
 
     def add(eco, pairs, label):
@@ -227,6 +229,8 @@ def scan_path(root, depth=8):
             if x == "node_modules":                       # read as a tree, not walked file by file
                 add("npm", node_modules(full), "node_modules")
                 continue
+            if x == ".pio":                               # PlatformIO's build tree: read via platformio.ini
+                continue
             if x in ("site-packages", "dist-packages"):
                 add("PyPI", site_packages(full), "site-packages")
                 continue
@@ -242,10 +246,27 @@ def scan_path(root, depth=8):
                     bad(p, str(e)[:120])
             elif re.match(r"^requirements.*\.txt$", f):
                 add("PyPI", parse_requirements(_read(p) or ""), "requirements")
+            elif f == "platformio.ini":
+                try:
+                    pio = platformio.scan(p)
+                except platformio.Unreadable as e:
+                    bad(p, str(e)[:120])
+                    continue
+                read["platformio.ini"] = read.get("platformio.ini", 0) + 1
+                firmware.extend(pio["pkgs"])
+                t.extra_fixes = {**(t.extra_fixes or {}), **pio["extra_fixes"]}
+                for k, v in pio["via"].items():
+                    t.via[k] = "; ".join(x for x in dict.fromkeys((t.via.get(k, "") + "; " + v).split("; ")) if x)
+                rel = os.path.relpath(d, root)
+                for c in pio["coverage"]:
+                    t.coverage.append(dict(c, file=os.path.join(rel, f) if rel != "." else f))
+                where = "platformio" if rel == "." else f"platformio ({rel})"
+                pio_notes.extend(f"{where}: {n}" for n in pio["notes"])
     if read:
         t.notes.insert(0, "read " + ", ".join(f"{n} {k}" for k, n in sorted(read.items())))
     else:
-        t.notes.append("no lockfiles, node_modules or Python environments found")
-    t.pkgs = sorted((e, n, v, n, v) for e, n, v in found)
+        t.notes.append("no lockfiles, node_modules, Python environments or platformio.ini found")
+    t.notes.extend(pio_notes)
+    t.pkgs = sorted({(e, n, v, n, v) for e, n, v in found} | set(firmware))
     t.packages = len(t.pkgs)
     return t
