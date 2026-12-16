@@ -63,7 +63,8 @@ def parser():
                    help="read a tar written by `sieve collector` on another machine ('-' = stdin) instead")
     sub.add_parser("all", parents=[common, root, nosec], help="host + containers")
     pa = sub.add_parser("path", parents=[common], help="scan project directories: npm/yarn/pnpm lockfiles, "
-                        "node_modules, requirements*.txt, poetry.lock, uv.lock, virtualenvs")
+                        "node_modules, requirements*.txt, poetry.lock, uv.lock, virtualenvs, platformio.ini (ESP32 "
+                        "firmware: the C libraries it bundles, checked upstream where sieve knows the chain)")
     pa.add_argument("dirs", nargs="+", metavar="DIR")
     pa.add_argument("--depth", type=int, default=8, metavar="N", help="how deep to look under each DIR (default 8)")
     sb = sub.add_parser("sbom", parents=[common], help="scan SBOMs made by other tools (CycloneDX or SPDX JSON: syft, "
@@ -134,7 +135,11 @@ def scan(args, warn):
         before, start = client.failed, len(findings)
         try:
             if t.pkgs:
-                found = osv.match(client, t.pkgs, kev, target=t.name)
+                extra = {"extra_fixes": t.extra_fixes} if t.extra_fixes else {}
+                found = osv.match(client, t.pkgs, kev, target=t.name, **extra)
+                for f in found:
+                    if f["package"] in t.via:
+                        f["via"] = t.via[f["package"]]
                 if t.kind == "esp":
                     found = esp_firmware_only(found, t)
                 findings.extend(found)

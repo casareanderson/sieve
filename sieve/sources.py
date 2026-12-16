@@ -27,12 +27,17 @@ class Target:
         self.inuse = None               # collect.inuse_report() for this target, if it could be read
         self.osinv = None               # (ecosystem, label, "deb"|"apk"|"rpm", entries), for --sbom
         self.exposures = []             # exposure.* findings (no OSV involved)
+        self.coverage = []              # firmware components (platformio.ini): what was checked and how, or why not
+        self.via = {}                   # report name → how it got into the build ("espressif32@6.7.0 → ...")
+        self.extra_fixes = None         # match(extra_fixes=): curated advisories OSV lacks (embedded.FIXES)
 
     def as_dict(self):
         d = {"name": self.name, "kind": self.kind, "os": self.os, "packages": self.packages,
              "status": self.status, "notes": self.notes}
         if self.inuse is not None:
             d["in_use"] = {"processes_read": self.inuse["seen"], "processes": self.inuse["total"]}
+        if self.coverage:
+            d["coverage"] = self.coverage
         return d
 
 

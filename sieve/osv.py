@@ -704,13 +704,27 @@ def _one_malware_row(out):
             del out[k]
 
 
-def match(osv, pkgs, kev, target="", alias_sev=True):
+GIT_STATUS = "affected (upstream git; check vendor release)"
+
+
+def _q(e, n, v):
+    """One OSV query. ("GIT", repo, "commit:<sha>") asks by commit: OSV matches it against every repository's git
+    ranges, so the repo name only labels the row. Commit queries are only built from sieve's own curated map
+    (embedded.UPSTREAM), never from a scanned project's git URLs."""
+    if e == "GIT" and v.startswith("commit:"):
+        return {"commit": v[len("commit:"):]}
+    return {"package": {"ecosystem": e, "name": n}, "version": v}
+
+
+def match(osv, pkgs, kev, target="", alias_sev=True, extra_fixes=None):
     """pkgs: [(ecosystem, query_name, query_version, report_name, report_version)].
     report_name/version is what the user sees and upgrades (the binary package for dpkg/apk); query_name/version
     is what OSV indexes (the source package). Returns finding dicts, deduplicated per (id, package, target),
-    with the CVE id as `id` wherever one exists so KEV and EPSS lookups work."""
+    with the CVE id as `id` wherever one exists so KEV and EPSS lookups work.
+    extra_fixes: {(ecosystem, query_name, query_version): {CVE: {fixed, severity, url, status}}}, advisories from a
+    curated source that OSV lacks (embedded.fixes()); merged the way Alpine's secdb is."""
     uniq = sorted({(e, n, v) for e, n, v, _, _ in pkgs})
-    hits = osv.query([{"package": {"ecosystem": e, "name": n}, "version": v} for e, n, v in uniq])
+    hits = osv.query([_q(e, n, v) for e, n, v in uniq])
     pairs = {}
     for h in hits:
         for i, m in h:
@@ -725,6 +739,13 @@ def match(osv, pkgs, kev, target="", alias_sev=True):
                     for c in cves:
                         if c not in sec.get((e, n, v), {}) or vcmp(e, fv, sec[(e, n, v)][c]) < 0:
                             sec.setdefault((e, n, v), {})[c] = fv
+    sec = {k: {c: {"fixed": fv, "url": f"https://security.alpinelinux.org/vuln/{c}"} for c, fv in d.items()}
+           for k, d in sec.items()}
+    asked = set(uniq)
+    for k, d in (extra_fixes or {}).items():
+        if k in asked:
+            for c, row in d.items():
+                sec.setdefault(k, {}).setdefault(c, row)
     # Go advisories carry no severity and secdb gives only ids. Borrow it, in order, from the GitHub advisory, the
     # CVE record, then Ubuntu's and Debian's triage of the same CVE (they rate upstream CVEs NVD has not scored yet).
     def chain(b_or_cve):
@@ -780,7 +801,7 @@ def match(osv, pkgs, kev, target="", alias_sev=True):
             if sev == "UNKNOWN":
                 sev = borrowed(b)
             fixed = _fixed(b, e, n, v)
-            status = "fixed" if fixed else "affected"
+            status = "fixed" if fixed else GIT_STATUS if e == "GIT" else "affected"
             if fixed and e.startswith("Ubuntu") and "esm" in fixed:
                 fixed, status = "", "fix needs Ubuntu Pro (ESM)"
             urg = [str((a.get("ecosystem_specific") or {}).get("urgency", "")) for a in b.get("affected") or []]
@@ -815,16 +836,18 @@ def match(osv, pkgs, kev, target="", alias_sev=True):
                                             {"summary": cb.get("summary") or b.get("summary"),
                                              "details": cb.get("details") or b.get("details")},
                                             kev, status, target, _url(b))
+    # fixes from outside OSV: Alpine's secdb, or a curated table (extra_fixes) such as the Mbed TLS advisories
     for e, n, v, rn, rv in pkgs:
-        for c, fv in sec.get((e, n, v), {}).items():
+        for c, x in sec.get((e, n, v), {}).items():
             key = (c, rn, target)
+            fv, status = x["fixed"], x.get("status") or "fixed"
             if key in out:
-                if not out[key]["fixed"]:
-                    out[key].update(fixed=fv, status="fixed")
+                if not out[key]["fixed"] and fv:
+                    out[key].update(fixed=fv, status=status)
                 continue
             b = bodies.get(c) or bodies.get("UBUNTU-" + c) or bodies.get("DEBIAN-" + c) or {}
-            out[key] = _row(c, rn, rv, fv, borrowed(c), b, kev, "fixed", target,
-                            f"https://security.alpinelinux.org/vuln/{c}")
+            sev = x.get("severity") or borrowed(c)
+            out[key] = _row(c, rn, rv, fv, sev, b, kev, status, target, x["url"])
     _one_malware_row(out)
     return list(out.values())
 

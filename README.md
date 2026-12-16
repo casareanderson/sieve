@@ -93,7 +93,7 @@ docker run --rm ghcr.io/casareanderson/sieve collector | sudo python3 - \
 sieve host          # this machine: dpkg, apk or rpm packages, Python packages pip installed outside the OS, global npm
 sieve containers    # every running Docker container on this machine (needs root)
 sieve all           # both
-sieve path DIR ...  # project directories: lockfiles, node_modules, requirements, virtualenvs (see below)
+sieve path DIR ...  # project directories: lockfiles, node_modules, requirements, virtualenvs, platformio.ini (see below)
 sieve verify        # has any installed file changed since its package manager put it there? (see Verify)
 sieve remote user@host   # another machine over ssh: what `sieve all` would find there, nothing installed there
 sieve sbom FILE ...      # scan SBOMs made by other tools (CycloneDX or SPDX JSON; see SBOM)
@@ -157,9 +157,40 @@ To compare two reports you saved yourself, run `sieve diff monday.json tuesday.j
 | `requirements*.txt` | `name==version` pins (ranges can't be matched to one version) |
 | `poetry.lock`, `uv.lock` | every `[[package]]`; your own editable or path projects skipped |
 | `site-packages/` | `*.dist-info` metadata, so a virtualenv inside the project is covered |
+| `platformio.ini` (+ `.pio/libdeps/`) | ESP32 firmware: the C libraries the platform and `lib_deps` compile in (below) |
 
-`.git` is never read. A lockfile sieve can't parse (a pnpm `lockfileVersion` it doesn't know, broken JSON) is
-named in the output and marks the scan partial, instead of looking like a clean project.
+`.git` is never read, and `.pio/` is only read through `platformio.ini`. A lockfile sieve can't parse (a pnpm
+`lockfileVersion` it doesn't know, broken JSON, an ini file that isn't one) is named in the output and marks the
+scan partial, instead of looking like a clean project.
+
+**ESP32 firmware (PlatformIO).** OSV has no PlatformIO ecosystem, so sieve follows a short, hand-checked chain from
+what `platformio.ini` pins to the C code inside the build, and asks OSV about that upstream release by its tagged
+commit:
+
+```
+espressif32@6.7.0 → arduino-esp32 2.0.16 → ESP-IDF 4.4.7 → mbedTLS 2.28.7
+ewpa/LibSSH-ESP32@5.10.0 → libssh 0.11.5
+```
+
+It reads `[env]`, `[env:NAME]`, `extends`, `${section.key}` interpolation, `extra_configs` and
+`platform_packages` overrides, and, when the project has been built, the versions really installed under
+`.pio/libdeps/`. Each finding says how the library got into the build (`via` in `--json`), and the target's
+`coverage` lists every component with how it was checked or why it wasn't. What it covers, and doesn't:
+
+- **Checked:** mbedTLS inside espressif32 6.5.0-6.12.0 (Arduino and ESP-IDF builds) and libssh inside
+  LibSSH-ESP32 5.5.0-5.10.0. OSV's git data for mbedTLS 2.28.x is badly incomplete (on 10 December 2026 the 2.28.7
+  commit matched nothing), so sieve adds the Mbed TLS project's own advisories from 2023-10 on as a curated table.
+- **Espressif ships its own mbedTLS fork with backports.** A finding is about the upstream release the fork is
+  based on: it may already be fixed in Espressif's copy. The status says `check vendor release`, and the fixed
+  version is the upstream one, which arrives with a newer platform release, not by itself.
+- **Not checked, and said so:** ESP-IDF itself (Espressif's advisories aren't in OSV), lwIP (OSV has no git data
+  for its releases), every library sieve has no upstream mapping for (ArduinoJson, M5Stack libraries,
+  WireGuard-ESP32, ...), platforms other than `espressif32`, version ranges (`@^1.2`), platform zip URLs, forks and
+  git branches. They're listed in the notes as "not checked", never as clean, and they don't make the scan partial
+  (so `--new` still keeps a baseline).
+- **`--sbom` exports don't list these firmware components yet**; they only appear in findings and `coverage`.
+- **Nothing from your project is sent.** Only the upstream commits in sieve's own map (`sieve/embedded.py`) go to
+  OSV, never your `lib_deps` URLs or commits, which may point at private repositories.
 
 **Known-malicious packages come first.** OSV carries the OpenSSF malicious-packages feed (`MAL-` ids), and GitHub
 files planted malware as CWE-506. A package that matches is not a bug with a patch: someone put code there on
@@ -443,6 +474,11 @@ syft alpine:3.20 -o cyclonedx-json > a.cdx.json && sieve sbom a.cdx.json
 `findings`. Each finding has `id` (the CVE where there is one), `package`, `installed`, `fixed` (empty when there
 is no fix), `severity`, `kev`, `epss`, `epss_percentile`, `tier`, `status`, `target`, `summary`, `details` and `url`.
 
+A `sieve path` target with a `platformio.ini` also has `coverage`: one entry per firmware component with
+`component`, `version`, `checked`, `how` (when checked) or `why` (when not), `via`, `envs` and `file`. Its findings
+have `via`, the chain that put the library in the build, for example
+`"espressif32@6.7.0 → arduino-esp32 2.0.16 → ESP-IDF 4.4.7 → mbedTLS 2.28.7"`.
+
 ## Configuration
 
 sieve has no config file and reads no environment variables. The only state it keeps is the advisory cache: SQLite
@@ -526,6 +562,9 @@ sieve/
 ├── cli.py        # command line, run as `sieve`
 ├── collect.py    # the on-host collector (also ships to remote machines and containers)
 ├── osv.py        # OSV.dev matching + advisory cache
+├── projects.py   # `sieve path`: lockfiles, node_modules, virtualenvs
+├── platformio.py # platformio.ini + .pio/libdeps reader
+├── embedded.py   # curated ESP32 map: platform → framework → mbedTLS/libssh, Mbed TLS advisories
 ├── rank.py       # KEV/EPSS tiering and in-use ordering
 ├── inuse.py      # /proc/<pid>/maps → package
 ├── verify.py     # package-manager checksum comparison
@@ -547,6 +586,9 @@ What sieve does **not** do:
 - **Forks, renamed and vendored packages are invisible.** sieve only knows what a package database or metadata
   file says: a library copied into a project, a binary built from a fork, or a package renamed by its publisher
   won't match an advisory.
+- **ESP32 firmware coverage is narrow.** `platformio.ini` scans check mbedTLS and libssh through a hand-made map,
+  with OSV git data that is incomplete and vendor forks that may carry backports; everything else is listed as not
+  checked. See [Project directories](#project-directories-and-malicious-packages).
 - **OSV import lag.** Advisories reach OSV after the source publishes them, usually within hours, sometimes days.
   Alpine's secdb is merged in to cover the worst of it.
 - **Kernel packages are skipped by default.** Containers and LXC guests run the host's kernel. Use `--kernel` on
@@ -589,7 +631,8 @@ What sieve does **not** do:
 - Ubuntu fixes that exist only in Ubuntu Pro (ESM) are shown as "fix needs Ubuntu Pro (ESM)", not as fixable.
 - The data comes from OSV.dev, KEV from CISA and EPSS from FIRST, so scanning needs outbound HTTPS to `api.osv.dev`,
   `secdb.alpinelinux.org`, `www.cisa.gov` and `epss.empiricalsecurity.com`. Only package names and versions are sent
-  to OSV.dev; nothing else about the machine is.
+  to OSV.dev, plus, for a `platformio.ini`, the upstream release commits from sieve's own map (never a repository
+  URL or commit taken from your project); nothing else about the machine is.
 
 ## Benchmark
 
